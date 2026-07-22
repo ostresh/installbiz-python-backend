@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Скачанные файлы{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Скачанные файлы</h1>
+    <div class="actions">
+        <button id="selectAllBtn" class="btn btn-secondary">Выбрать все на странице</button>
+        <button id="selectAllGlobalBtn" class="btn btn-secondary">Выбрать все файлы</button>
+        <button id="calculateBtn" class="btn btn-primary" disabled>Произвести расчет</button>
+    </div>
+</div>
+
+<div class="files-table-container">
+    <table class="files-table">
+        <thead>
+            <tr>
+                <th class="col-checkbox">
+                    <input type="checkbox" id="selectAllCheckbox" title="Выбрать все на странице">
+                </th>
+                <th class="col-name">Имя файла</th>
+                <th class="col-date">Время скачивания (НСК)</th>
+            </tr>
+        </thead>
+        <tbody id="filesTableBody">
+            <!-- Заполняется через JS -->
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination" id="pagination">
+    <!-- Заполняется через JS -->
+</div>
+
+<div id="statsSection" class="stats-section" style="display: none;">
+    <h2>Результаты расчета</h2>
+    
+    <div class="stats-block">
+        <h3>Общая статистика</h3>
+        <div id="totalStats" class="stats-grid">
+            <!-- Заполняется через JS -->
+        </div>
+    </div>
+    
+    <div class="stats-block">
+        <h3>Статистика по файлам</h3>
+        <div id="byFileStats">
+            <!-- Заполняется через JS -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/files.js"></script>
+{% endblock %}
